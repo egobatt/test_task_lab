@@ -1,0 +1,135 @@
+# vsim -coverage -voptargs=""+acc"" work.tb_top "+UVM_TESTNAME=data_comp_reset_test" "+UVM_NO_RELNOTES" 
+# Start time: 14:01:02 on Dec 08,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.data_comp_if(fast)
+# Loading mtiUvm.uvm_pkg
+# Loading work.data_comp_pkg(fast)
+# Loading work.tb_top(fast)
+# Loading work.data_comp_if(fast)
+# Loading work.data_comparator(fast)
+# Loading mtiUvm.questa_uvm_pkg(fast)
+# Loading /tools/Mentor/questasim/uvm-1.1d/linux_x86_64/uvm_dpi.so
+# ----------------------------------------------------------------
+# UVM-1.1d
+# (C) 2007-2013 Mentor Graphics Corporation
+# (C) 2007-2013 Cadence Design Systems, Inc.
+# (C) 2006-2013 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# ----------------------------------------------------------------
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(215) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(216) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test data_comp_reset_test...
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# --------------------------------------------------------------
+# Name                       Type                    Size  Value
+# --------------------------------------------------------------
+# uvm_test_top               data_comp_reset_test    -     @471 
+#   env                      data_comp_env           -     @478 
+#     agt                    data_comp_agent         -     @485 
+#       drv                  data_comp_driver        -     @632 
+#         rsp_port           uvm_analysis_port       -     @647 
+#         seq_item_port      uvm_seq_item_pull_port  -     @639 
+#       mon                  data_comp_monitor       -     @655 
+#         ap                 uvm_analysis_port       -     @663 
+#       sqr                  data_comp_sequencer     -     @523 
+#         rsp_export         uvm_analysis_export     -     @530 
+#         seq_item_export    uvm_seq_item_pull_imp   -     @624 
+#         arbitration_queue  array                   0     -    
+#         lock_queue         array                   0     -    
+#         num_last_reqs      integral                32    'd1  
+#         num_last_rsps      integral                32    'd1  
+#     cov                    data_comp_coverage      -     @507 
+#       analysis_imp         uvm_analysis_imp        -     @514 
+#     sb                     data_comp_scoreboard    -     @492 
+#       analysis_imp         uvm_analysis_imp        -     @499 
+# --------------------------------------------------------------
+# 
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2375000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=219 b=845 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2575000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=447 b=920 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2775000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=23 b=453 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2785000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=100 b=587 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2985000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=371 b=753 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 2995000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=301 b=806 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4315000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=65 b=896 vin=1)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4515000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=1005 b=483 vin=1)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4775000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=1 got=0 (a=526 b=265 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4785000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=418 b=120 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4795000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=467 b=142 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4805000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=555 b=672 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4815000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4825000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4835000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4845000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4855000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4865000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4875000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4885000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4895000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4905000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4915000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4925000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4935000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4945000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4955000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4965000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4975000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4985000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 4995000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5005000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5015000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5025000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5035000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5045000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5055000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5065000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5075000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5085000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5095000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5105000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5115000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5125000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5135000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5145000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5155000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5165000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5175000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5185000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5195000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5205000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5215000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5225000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5235000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5245000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5255000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5265000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5275000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5285000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_ERROR ../env/data_comp_scoreboard.sv(20) @ 5295000: uvm_test_top.env.sb [SB] valid_o mismatch: exp=0 got=1 (a=356 b=1010 vin=0)
+# UVM_INFO verilog_src/uvm-1.1d/src/base/uvm_objection.svh(1267) @ 5305000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO ../env/data_comp_coverage.sv(63) @ 5305000: uvm_test_top.env.cov [COV] data=70.8% out=37.5% rst=100.0%
+# UVM_INFO ../env/data_comp_scoreboard.sv(42) @ 5305000: uvm_test_top.env.sb [SB_REPORT] checked=497 resp=1 valid_err=61 data_err=0 first@2375000
+# 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :    7
+# UVM_WARNING :    0
+# UVM_ERROR :   61
+# UVM_FATAL :    0
+# ** Report counts by id
+# [COV]     1
+# [Questa UVM]     2
+# [RNTST]     1
+# [SB]    61
+# [SB_REPORT]     1
+# [TEST_DONE]     1
+# [UVMTOP]     1
+# ** Note: $finish    : /tools/Mentor/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
+#    Time: 5305 ns  Iteration: 54  Instance: /tb_top
+# 1
+# Break in Task uvm_pkg/uvm_root::run_test at /tools/Mentor/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh line 430
+# Saving coverage database on exit...
+# End time: 14:01:06 on Dec 08,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 0
+# =================== data_comp_reset_rand_test ===================

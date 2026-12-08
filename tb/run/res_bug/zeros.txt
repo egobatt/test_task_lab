@@ -1,0 +1,16 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /data_comp_pkg/data_comp_coverage/cg_data       100.00%        100    Covered              
+    covered/total bins:                                    51         51                      
+    missing/total bins:                                     0         51                      
+    % Hit:                                            100.00%        100                      
+    Cross cg_data::x_cmp                              100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin impossible                               0               ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1

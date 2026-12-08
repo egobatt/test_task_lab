@@ -1,0 +1,321 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../../rtl/data_comparator_bug.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           12        12         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/data_comparator_bug.sv --
+
+    1                                                module data_comparator( 
+    2                                                    input  logic clk,
+    3                                                    input  logic rst_n, 
+    4                                                    input  logic [9:0] inp_a_i, 
+    5                                                    input  logic [9:0] inp_b_i, 
+    6                                                    input  logic valid_i, 
+    7                                                    output logic out_o, 
+    8                                                    output logic valid_o 
+    9                                                    ); 
+    10                                                   logic [7:0] cmp_geq_pipe; 
+    11                                                   logic [7:0] cmp_leq_pipe; 
+    12                                                   logic [7:0] valid_pipe; 
+    13              1                       3290         always_ff @ (posedge clk) begin 
+    14                                                       if (!rst_n) begin 
+    15              1                         85                 cmp_geq_pipe <= '0; 
+    16              1                         85                 cmp_leq_pipe <= '0; 
+    17                                                       end 
+    18                                                       else begin 
+    19                                                           if (valid_i) begin 
+    20              1                       1468                     cmp_geq_pipe[0] <= (inp_a_i >= inp_b_i); 
+    21              1                       1468                     cmp_leq_pipe[0] <= (inp_a_i <= inp_b_i); 
+    22                                                           end 
+    23              1                       3205                 cmp_geq_pipe[7:1] <= cmp_geq_pipe[6:0]; 
+    24              1                       3205                 cmp_leq_pipe[7:1] <= cmp_leq_pipe[6:0]; 
+    25                                                       end 
+    26                                                   end 
+    27              1                       1267         always_ff @ (posedge clk) begin 
+    28                                                       if (!rst_n) begin 
+    29              1                         85                 valid_pipe <= '0; 
+    30                                                       end 
+    31                                                       else begin 
+    32                                                           if (valid_i) begin 
+    33              1                        639                     valid_pipe[0] <= 1'b1;
+    34                                                           end 
+    35              1                       1182                 valid_pipe[7:1] <= valid_pipe[6:0]; 
+    36                                                       end 
+    37                                                   end 
+    38              1                        750         assign out_o = cmp_geq_pipe[7] ^ cmp_leq_pipe[7]; 
+    39                                                   assign valid_o = valid_pipe[7]; 
+    40                                               
+    41                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         8         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../../rtl/data_comparator_bug.sv --
+
+------------------------------------IF Branch------------------------------------
+    14                                      3290     Count coming in to IF
+    14              1                         85             if (!rst_n) begin 
+    18              1                       3205             else begin 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    19                                      3205     Count coming in to IF
+    19              1                       1468                 if (valid_i) begin 
+                                            1737     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                      1267     Count coming in to IF
+    28              1                         85             if (!rst_n) begin 
+    31              1                       1182             else begin 
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                      1182     Count coming in to IF
+    32              1                        639                 if (valid_i) begin 
+                                             543     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             4         4         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../../rtl/data_comparator_bug.sv --
+
+----------------Focused Expression View-----------------
+Line       20 Item    1  (inp_a_i >= inp_b_i)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       21 Item    1  (inp_a_i <= inp_b_i)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       38 Item    1  (cmp_geq_pipe[7] ^ cmp_leq_pipe[7])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: ../if/data_comp_if.sv
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            3         3         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../if/data_comp_if.sv --
+
+    1                                                `timescale 1ns/1ps
+    2                                                interface data_comp_if(input logic clk);
+    3                                                  logic rst_n; 
+    4                                                  logic [9:0] inp_a; 
+    5                                                  logic [9:0] inp_b; 
+    6                                                  logic valid_i; 
+    7                                                  logic out_o; 
+    8                                                  logic valid_o;
+    9                                                
+    10              1                          6       clocking drv_cb @(posedge clk);
+    11                                                   default output #1;      // prevent reces
+    12                                                   output rst_n, inp_a, inp_b, valid_i;
+    13                                                 endclocking
+    14                                               
+    15              1                          6       clocking mon_cb @(posedge clk);
+    16                                                   default input #1step;   // prevent races
+    17              1                          6         input rst_n, inp_a, inp_b, valid_i, out_o, valid_o;   
+    18                                                 endclocking
+    19                                               
+    20                                                   // modport DRV (clocking drv_cb);
+    21                                                   // modport MON (clocking mon_cb);
+    22                                               
+    23                                               endinterface 
+
+
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /data_comp_pkg/data_comp_coverage/cg_data       100.00%        100    Covered              
+    covered/total bins:                                    51         51                      
+    missing/total bins:                                     0         51                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_data::cp_a                          100.00%        100    Covered              
+        covered/total bins:                                 5          5                      
+        missing/total bins:                                 0          5                      
+        % Hit:                                        100.00%        100                      
+        bin zero                                           85          1    Covered              
+        bin low                                           423          1    Covered              
+        bin mid                                           450          1    Covered              
+        bin high                                          419          1    Covered              
+        bin maxv                                           91          1    Covered              
+    Coverpoint cg_data::cp_b                          100.00%        100    Covered              
+        covered/total bins:                                 5          5                      
+        missing/total bins:                                 0          5                      
+        % Hit:                                        100.00%        100                      
+        bin zero                                           89          1    Covered              
+        bin low                                           422          1    Covered              
+        bin mid                                           443          1    Covered              
+        bin high                                          430          1    Covered              
+        bin maxv                                           84          1    Covered              
+    Coverpoint cg_data::cp_rel                        100.00%        100    Covered              
+        covered/total bins:                                 5          5                      
+        missing/total bins:                                 0          5                      
+        % Hit:                                        100.00%        100                      
+        bin eq                                            120          1    Covered              
+        bin a_gt_1                                        127          1    Covered              
+        bin b_gt_1                                        133          1    Covered              
+        bin a_gt                                          565          1    Covered              
+        bin a_lt                                          523          1    Covered              
+    Coverpoint cg_data::cp_c1                         100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       656          1    Covered              
+        bin auto[1]                                       812          1    Covered              
+    Coverpoint cg_data::cp_c2                         100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       692          1    Covered              
+        bin auto[1]                                       776          1    Covered              
+    Coverpoint cg_data::cp_gap                        100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+        bin b2b                                          1033          1    Covered              
+        bin g1                                            177          1    Covered              
+        bin g2_6                                          104          1    Covered              
+        bin g7p                                           154          1    Covered              
+    Cross cg_data::x_cmp                              100.00%        100    Covered              
+        covered/total bins:                                 3          3                      
+        missing/total bins:                                 0          3                      
+        % Hit:                                        100.00%        100                      
+        bin <auto[1],auto[0]>                             692          1    Covered              
+        bin <auto[0],auto[1]>                             656          1    Covered              
+        bin <auto[1],auto[1]>                             120          1    Covered              
+        ignore_bin impossible                               0               ZERO                 
+    Cross cg_data::x_ab                               100.00%        100    Covered              
+        covered/total bins:                                25         25                      
+        missing/total bins:                                 0         25                      
+        % Hit:                                        100.00%        100                      
+        bin <low,low>                                     195          1    Covered              
+        bin <zero,zero>                                     5          1    Covered              
+        bin <low,zero>                                     19          1    Covered              
+        bin <mid,zero>                                     24          1    Covered              
+        bin <high,zero>                                    18          1    Covered              
+        bin <maxv,zero>                                    23          1    Covered              
+        bin <zero,low>                                     27          1    Covered              
+        bin <zero,mid>                                     15          1    Covered              
+        bin <mid,mid>                                     215          1    Covered              
+        bin <zero,high>                                    18          1    Covered              
+        bin <maxv,high>                                    19          1    Covered              
+        bin <zero,maxv>                                    20          1    Covered              
+        bin <high,maxv>                                    15          1    Covered              
+        bin <maxv,maxv>                                     9          1    Covered              
+        bin <mid,low>                                     103          1    Covered              
+        bin <high,low>                                     74          1    Covered              
+        bin <maxv,low>                                     23          1    Covered              
+        bin <low,mid>                                     102          1    Covered              
+        bin <high,mid>                                     94          1    Covered              
+        bin <maxv,mid>                                     17          1    Covered              
+        bin <low,high>                                     82          1    Covered              
+        bin <mid,high>                                     93          1    Covered              
+        bin <high,high>                                   218          1    Covered              
+        bin <low,maxv>                                     25          1    Covered              
+        bin <mid,maxv>                                     15          1    Covered              
+ TYPE /data_comp_pkg/data_comp_coverage/cg_out        100.00%        100    Covered              
+    covered/total bins:                                     6          6                      
+    missing/total bins:                                     0          6                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_out::cp_val                         100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+    Coverpoint cg_out::cp_tr                          100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+ Covergroup instance \/data_comp_pkg::data_comp_coverage::cg_out  
+                                                      100.00%        100    Covered              
+    covered/total bins:                                     6          6                      
+    missing/total bins:                                     0          6                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cp_val                                 100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       221          1    Covered              
+        bin auto[1]                                      2452          1    Covered              
+    Coverpoint cp_tr                                  100.00%        100    Covered              
+        covered/total bins:                                 4          4                      
+        missing/total bins:                                 0          4                      
+        % Hit:                                        100.00%        100                      
+        bin t00                                           130          1    Covered              
+        bin t01                                            90          1    Covered              
+        bin t10                                            90          1    Covered              
+        bin t11                                          2357          1    Covered              
+ TYPE /data_comp_pkg/data_comp_coverage/cg_rst        100.00%        100    Covered              
+    covered/total bins:                                    26         26                      
+    missing/total bins:                                     0         26                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_rst::cp_stage                       100.00%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                        100.00%        100                      
+        bin s[0]                                            4          1    Covered              
+        bin s[1]                                            5          1    Covered              
+        bin s[2]                                            4          1    Covered              
+        bin s[3]                                            3          1    Covered              
+        bin s[4]                                            8          1    Covered              
+        bin s[5]                                           14          1    Covered              
+        bin s[6]                                           27          1    Covered              
+        bin none                                           26          1    Covered              
+    Coverpoint cg_rst::cp_vin                         100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                        49          1    Covered              
+        bin auto[1]                                        42          1    Covered              
+    Cross cg_rst::x_rst                               100.00%        100    Covered              
+        covered/total bins:                                16         16                      
+        missing/total bins:                                 0         16                      
+        % Hit:                                        100.00%        100                      
+        bin <none,auto[0]>                                 24          1    Covered              
+        bin <s[0],auto[0]>                                  2          1    Covered              
+        bin <s[1],auto[0]>                                  3          1    Covered              
+        bin <s[2],auto[0]>                                  3          1    Covered              
+        bin <s[3],auto[0]>                                  2          1    Covered              
+        bin <s[4],auto[0]>                                  2          1    Covered              
+        bin <s[5],auto[0]>                                  5          1    Covered              
+        bin <s[6],auto[0]>                                  8          1    Covered              
+        bin <s[0],auto[1]>                                  2          1    Covered              
+        bin <s[1],auto[1]>                                  2          1    Covered              
+        bin <s[2],auto[1]>                                  1          1    Covered              
+        bin <s[3],auto[1]>                                  1          1    Covered              
+        bin <s[4],auto[1]>                                  6          1    Covered              
+        bin <s[5],auto[1]>                                  9          1    Covered              
+        bin <s[6],auto[1]>                                 19          1    Covered              
+        bin <none,auto[1]>                                  2          1    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 3
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

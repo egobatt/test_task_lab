@@ -1,0 +1,165 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+d/home/user/Projects/test task
+T_opt
+!s110 1796727642
+VSd_cY8KgL@_FgD9SGk[[l3
+04 6 4 work tb_top fast 0
+=1-0800279d16ec-6b17e359-d9361-1161
+o-quiet -auto_acc_if_foreign -work work +acc
+Z0 tCvgOpt 0
+n@_opt
+OL;O;10.7c;67
+Ydata_comp_if
+Z1 DXx6 sv_std 3 std 0 22 d=_JfHTnXCN[H5FjiaJJc0
+Z2 !s110 1796727641
+!i10b 1
+!s100 5ohJQ@9UMO?W99Hz^=fM31
+IgBEB>4j3HVeGHSVJ4M@NR2
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 data_comp_if_sv_unit
+S1
+Z4 d/home/user/Projects/test task/tb/run
+w1796677831
+8../if/data_comp_if.sv
+F../if/data_comp_if.sv
+L0 2
+Z5 OL;L;10.7c;67
+r1
+!s85 0
+31
+Z6 !s108 1796727641.000000
+Z7 !s107 ../../rtl/data_comparator_bug.sv|../if/data_comp_if.sv|
+Z8 !s90 -reportprogress|300|-sv|+acc|+incdir+../pkg|+cover=bcesf|../if/data_comp_if.sv|../../rtl/data_comparator_bug.sv|
+!i113 0
+Z9 !s102 +cover=bcesf
+Z10 o-sv +acc +cover=bcesf -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z11 !s92 -sv +acc +incdir+../pkg +cover=bcesf -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R0
+Xdata_comp_pkg
+!s115 data_comp_if
+R1
+Z12 DXx6 mtiUvm 7 uvm_pkg 0 22 3zPkj@YUcM=M^m3zCLh<H1
+R2
+!i10b 1
+!s100 =h>i8;LN7TB^jO54g9[bL1
+IY@hK5JS6Y`3[111MJ^=E;1
+VY@hK5JS6Y`3[111MJ^=E;1
+S1
+R4
+w1796727449
+8../pkg/data_comp_pkg.sv
+F../pkg/data_comp_pkg.sv
+Z13 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/uvm_macros.svh
+Z14 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_version_defines.svh
+Z15 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_message_defines.svh
+Z16 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_phase_defines.svh
+Z17 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_object_defines.svh
+Z18 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_printer_defines.svh
+Z19 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_tlm_defines.svh
+Z20 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/tlm1/uvm_tlm_imps.svh
+Z21 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_sequence_defines.svh
+Z22 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_callback_defines.svh
+Z23 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_reg_defines.svh
+Z24 F/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_deprecated_defines.svh
+F../sequences/data_comp_item.sv
+F../agent/data_comp_sequencer.sv
+F../sequences/data_comp_seq_base.sv
+F../sequences/data_comp_seq_reset_init.sv
+F../sequences/data_comp_seq_corner.sv
+F../sequences/data_comp_seq_rand.sv
+F../sequences/data_comp_seq_reset_sweep.sv
+F../sequences/data_comp_seq_smoke.sv
+F../agent/data_comp_driver.sv
+F../agent/data_comp_monitor.sv
+F../agent/data_comp_agent.sv
+F../env/data_comp_scoreboard.sv
+F../env/data_comp_coverage.sv
+F../env/data_comp_env.sv
+F../tests/data_comp_base_test.sv
+F../tests/data_comp_smoke_test.sv
+F../tests/data_comp_tests.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+Z25 !s107 ../tests/data_comp_tests.sv|../tests/data_comp_smoke_test.sv|../tests/data_comp_base_test.sv|../env/data_comp_env.sv|../env/data_comp_coverage.sv|../env/data_comp_scoreboard.sv|../agent/data_comp_agent.sv|../agent/data_comp_monitor.sv|../agent/data_comp_driver.sv|../sequences/data_comp_seq_smoke.sv|../sequences/data_comp_seq_reset_sweep.sv|../sequences/data_comp_seq_rand.sv|../sequences/data_comp_seq_corner.sv|../sequences/data_comp_seq_reset_init.sv|../sequences/data_comp_seq_base.sv|../agent/data_comp_sequencer.sv|../sequences/data_comp_item.sv|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_deprecated_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_reg_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_callback_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_sequence_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/tlm1/uvm_tlm_imps.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_tlm_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_printer_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_object_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_phase_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_message_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/macros/uvm_version_defines.svh|/tools/Mentor/questasim/uvm-1.1d/../verilog_src/uvm-1.1d/src/uvm_macros.svh|../top/tb_top.sv|../pkg/data_comp_pkg.sv|
+Z26 !s90 -reportprogress|300|-sv|+acc|+incdir+../pkg|../pkg/data_comp_pkg.sv|../top/tb_top.sv|
+!i113 0
+Z27 o-sv +acc -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z28 !s92 -sv +acc +incdir+../pkg -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R0
+vdata_comparator
+R1
+R2
+!i10b 1
+!s100 B=ZDV]k1>5@n`1HI@j1Ci1
+I?V]3T4cfAdE_zf^hDBXR]1
+R3
+!s105 data_comparator_bug_sv_unit
+S1
+R4
+w1796158252
+8../../rtl/data_comparator_bug.sv
+F../../rtl/data_comparator_bug.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+R0
+vtb_top
+R1
+R12
+DXx4 work 13 data_comp_pkg 0 22 Y@hK5JS6Y`3[111MJ^=E;1
+R2
+!i10b 1
+!s100 :<LDc92biEb72SIOU[[=X0
+I@<@M@oX6THb2iB@?Iahi^1
+R3
+!s105 tb_top_sv_unit
+S1
+R4
+w1796395596
+8../top/tb_top.sv
+F../top/tb_top.sv
+R13
+R14
+R15
+R16
+R17
+R18
+R19
+R20
+R21
+R22
+R23
+R24
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R25
+R26
+!i113 0
+R27
+R28
+R0
